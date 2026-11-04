@@ -495,5 +495,6 @@ export const RetailInventoryService = {
   adjustStock,
   logWaste,
   getLowStockItems,
+  getRestockSuggestions: getLowStockItems,
   getStockMovements,
 };

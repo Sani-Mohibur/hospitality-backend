@@ -61,6 +61,16 @@ const getLowStockItems = catchAsync(async (req, res) => {
   ok(res, 'Low stock items retrieved successfully', result);
 });
 
+const getRestockSuggestions = catchAsync(async (req, res) => {
+  const locationId = req.locationId || (req.scopedLocationIds && req.scopedLocationIds[0]) || '';
+  if (!locationId) {
+    ok(res, 'Restock suggestions retrieved successfully', []);
+    return;
+  }
+  const result = await RetailInventoryService.getRestockSuggestions(String(locationId));
+  ok(res, 'Restock suggestions retrieved successfully', result);
+});
+
 const getStockMovements = catchAsync(async (req, res) => {
   const filter: Record<string, unknown> = {};
   if (req.locationId) {
@@ -83,5 +93,6 @@ export const RetailInventoryController = {
   adjustStock,
   logWaste,
   getLowStockItems,
+  getRestockSuggestions,
   getStockMovements,
 };

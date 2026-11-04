@@ -48,7 +48,18 @@ const getAllCategories = async (
 
   const sortOrder = (query.sort as string) || 'sortOrder name';
   const categories = await RetailCategory.find(filter).sort(sortOrder).lean();
-  return categories;
+
+  const categoryIds = categories.map((c) => c._id);
+  const counts = await RetailProduct.aggregate([
+    { $match: { categoryId: { $in: categoryIds }, isDeleted: false } },
+    { $group: { _id: '$categoryId', count: { $sum: 1 } } },
+  ]);
+  const countMap = new Map(counts.map((c) => [String(c._id), c.count]));
+
+  return categories.map((c) => ({
+    ...c,
+    productCount: countMap.get(String(c._id)) || 0,
+  }));
 };
 
 const getCategoryById = async (id: string) => {

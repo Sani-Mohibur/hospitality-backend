@@ -27,6 +27,13 @@ router.get(
 );
 
 router.get(
+  '/restock-suggestions',
+  authorize(P.RETAIL_CATALOGUE_VIEW, P.INVENTORY_VIEW),
+  locationScope({ required: false }),
+  RetailInventoryController.getRestockSuggestions,
+);
+
+router.get(
   '/movements',
   authorize(P.RETAIL_CATALOGUE_VIEW, P.INVENTORY_VIEW),
   locationScope({ required: false }),

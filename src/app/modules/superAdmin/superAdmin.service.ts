@@ -49,7 +49,7 @@ const platformSettingsSchema = new Schema<IPlatformSettings>(
   {
     defaultCurrency: { type: String, default: 'USD' },
     sessionTimeout: { type: String, default: '60' },
-    supportEmail: { type: String, default: 'support@hospitalityos.com' },
+    supportEmail: { type: String, default: 'support@cloudex.com' },
     maintenanceMode: { type: Boolean, default: false },
     notifications: {
       newTenants: { type: Boolean, default: true },

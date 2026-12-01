@@ -193,7 +193,7 @@ const sendInvite = async (user: { _id: unknown; email?: string; name: string; to
   if (!user.email) return;
   const token = signPurposeToken({ typ: 'reset', id: String(user._id), email: user.email, tv: user.tokenVersion || 0 }, '72h');
   const link = `${config.urls.frontend || ''}/accept-invite?token=${encodeURIComponent(token)}&email=${encodeURIComponent(user.email)}`;
-  await sendEmail(user.email, `<p>Hello ${user.name},</p><p>You have been invited to HPOS. <a href="${link}">Set your password</a> (valid for 72 hours).</p>`, 'You are invited to HPOS').catch(
+  await sendEmail(user.email, `<p>Hello ${user.name},</p><p>You have been invited to Cloudex. <a href="${link}">Set your password</a> (valid for 72 hours).</p>`, 'You are invited to Cloudex').catch(
     (err) => logger.warn(err, 'Invite email failed'),
   );
 };
@@ -210,7 +210,7 @@ const createStaff = async (req: Request, payload: TStaffPayload) => {
   if (!payload.email) throw new AppError(httpStatus.BAD_REQUEST, 'Email address is required');
   await validateGrants(payload);
 
-  let allLocations = Boolean(payload.allLocations);
+  const allLocations = Boolean(payload.allLocations);
   let locationIds = payload.locationIds || [];
 
   if (req.user.role === USER_ROLE.TENANT_MANAGER) {
@@ -395,7 +395,7 @@ const removeStaff = async (req: Request, id: string) => {
 };
 
 const ensureSuperAdmin = async () => {
-  const adminEmail = (config.email.admin || 'admin@hospitality.com').toLowerCase();
+  const adminEmail = (config.email.admin || 'admin@cloudex.com').toLowerCase();
   const existing = await User.findOne({ role: USER_ROLE.SUPER_ADMIN });
   if (!existing) {
     const password = 'Password123!';

@@ -419,7 +419,7 @@ const googleLogin = async (idToken: string, meta: TClientMeta) =>
       throw new AppError(401, 'Google email is not verified');
     }
     const user = await User.findOne({ $or: [{ googleSub: info.sub }, { email: info.email.toLowerCase() }] });
-    if (!user) throw new AppError(404, 'No HPOS account uses this Google email. Ask your manager for an invite.');
+    if (!user) throw new AppError(404, 'No Cloudex account uses this Google email. Ask your manager for an invite.');
     assertNotLocked(user);
     if (!user.googleSub) {
       user.googleSub = info.sub;

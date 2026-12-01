@@ -100,5 +100,5 @@ export const verifyTotp = (secret: string, code: string, at = Date.now()) => {
   return [-1, 0, 1].some((w) => safeEqual(hotp(secret, step + w), String(code)));
 };
 
-export const totpUri = (secret: string, account: string, issuer = 'HPOS') =>
+export const totpUri = (secret: string, account: string, issuer = 'Cloudex') =>
   `otpauth://totp/${encodeURIComponent(issuer)}:${encodeURIComponent(account)}?secret=${secret}&issuer=${encodeURIComponent(issuer)}`;
